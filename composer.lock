@@ -69,12 +69,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/kevinpapst/TablerBundle.git",
-                "reference": "66424cb0a9ece2ca6d445cacbd8467fdbe0a69e5"
+                "reference": "40c817ff5af3b3076b5a52fa236f7f13c01f12b0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kevinpapst/TablerBundle/zipball/66424cb0a9ece2ca6d445cacbd8467fdbe0a69e5",
-                "reference": "66424cb0a9ece2ca6d445cacbd8467fdbe0a69e5",
+                "url": "https://api.github.com/repos/kevinpapst/TablerBundle/zipball/40c817ff5af3b3076b5a52fa236f7f13c01f12b0",
+                "reference": "40c817ff5af3b3076b5a52fa236f7f13c01f12b0",
                 "shasum": ""
             },
             "require": {
@@ -136,8 +136,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-29T17:34:38+00:00",
-            "published-time": "2026-12-29T17:34:47+00:00"
+            "time": "2026-12-29T19:14:14+00:00",
+            "published-time": "2026-12-29T19:14:21+00:00"
         },
         {
             "name": "knplabs/knp-menu",
