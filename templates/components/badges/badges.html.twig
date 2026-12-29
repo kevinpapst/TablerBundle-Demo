@@ -7,8 +7,8 @@
 {% block page_content %}
     {% from '@Tabler/components/badge.html.twig' import badge %}
 
+    <h1>Example heading <span class="badge">New</span></h1>
     <div class="badge-list mb-3">
-        <h1>Example heading <span class="badge">New</span></h1>
         <span class="badge">Badge</span>
         <span class="badge bg-blue text-blue-fg">Blue</span>
         <span class="badge bg-blue-lt text-blue-lt-fg">Blue</span>
@@ -46,9 +46,8 @@
         </button>
     </div>
 
+    <h1>Example heading {{ badge({ content: 'New' }) }}</h1>
     <div class="badge-list mb-3">
-        <h1>Example heading {{ badge({ content: 'New' }) }}</h1>
-
         {{ badge({ content: 'Badge' }) }}
 
         {{ badge({ content: 'Blue', color: 'blue' }) }}

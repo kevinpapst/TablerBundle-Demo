@@ -18,7 +18,7 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 class DefaultController extends AbstractController
 {
@@ -204,8 +204,18 @@ class DefaultController extends AbstractController
     #[Route(path: '/profile', name: 'profile')]
     public function profile(Request $request): Response
     {
+        $this->denyAccessUnlessGranted('IS_AUTHENTICATED');
+
         return $this->render('default/profile.html.twig', [
             'user' => $this->getUser(),
+        ]);
+    }
+
+    private function renderDashboard(GithubService $githubService): Response
+    {
+        return $this->render('dashboard/index.html.twig', [
+            'topContributors' => $githubService->fetchTopContributors(),
+            'commits' => $githubService->fetchCommits(perPage: 5),
         ]);
     }
 
@@ -240,11 +250,11 @@ class DefaultController extends AbstractController
     }
 
     #[Route(path: '/navbar-overlapping', name: 'navbar-overlapping')]
-    public function navbarOverlapping(ContextHelper $contextHelper): Response
+    public function navbarOverlapping(ContextHelper $contextHelper, GithubService $githubService): Response
     {
         $contextHelper->setIsNavbarOverlapping(true);
 
-        return $this->render('default/index.html.twig', []);
+        return $this->renderDashboard($githubService);
     }
 
     #[Route(path: '/navbar-vertical', name: 'navbar-vertical')]
@@ -254,11 +264,11 @@ class DefaultController extends AbstractController
     }
 
     #[Route(path: '/right-to-left', name: 'layout-rtl')]
-    public function rightToLeft(ContextHelper $contextHelper): Response
+    public function rightToLeft(ContextHelper $contextHelper, GithubService $githubService): Response
     {
         $contextHelper->setIsRightToLeft(true);
 
-        return $this->render('default/index.html.twig', []);
+        return $this->renderDashboard($githubService);
     }
 
     #[Route(path: '/security-centered', name: 'security-centered')]
@@ -274,10 +284,16 @@ class DefaultController extends AbstractController
     }
 
     #[Route(path: '/avatars', name: 'avatars')]
-    public function avatars(GitHubService $gitHubService): Response
+    public function avatars(GithubService $gitHubService): Response
     {
         return $this->render('components/avatars/avatars.html.twig', [
             'contributors' => $gitHubService->fetchTopContributors(perPage: 8),
         ]);
+    }
+
+    #[Route(path: '/segmented', name: 'segmented')]
+    public function segmented(): Response
+    {
+        return $this->render('components/segmented/segmented.html.twig');
     }
 }
