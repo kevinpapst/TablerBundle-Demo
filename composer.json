@@ -5,7 +5,7 @@
     "description": "Demo application to showcase the Tabler Bundle",
     "require": {
         "erusev/parsedown": "^1.7",
-        "kevinpapst/tabler-bundle": "dev-main",
+        "kevinpapst/tabler-bundle": "dev-tabler-187",
         "knplabs/knp-menu-bundle": "^3.0",
         "symfony/asset": "^6.4",
         "symfony/console": "^6.4",

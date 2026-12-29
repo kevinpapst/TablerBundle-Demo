@@ -18,9 +18,8 @@ use Symfony\Component\Routing\Attribute\Route;
 class DashboardController extends AbstractController
 {
     #[Route('/dashboard', name: 'dashboard')]
-    public function index(
-        GithubService $githubService,
-    ): Response {
+    public function index(GithubService $githubService): Response
+    {
         return $this->render('dashboard/index.html.twig', [
             'topContributors' => $githubService->fetchTopContributors(),
             'commits' => $githubService->fetchCommits(perPage: 5),

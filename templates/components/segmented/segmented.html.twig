@@ -1,0 +1,102 @@
+{% extends 'layout.html.twig' %}
+
+{% block page_title %}Segmented control demo{% endblock %}
+{% block page_subtitle %}{% endblock %}
+{% block page_actions %}{% endblock %}
+
+{% block page_content %}
+
+    {% embed 'components/component_card_demo.html.twig' with {
+        importTpl : "{% from '@Tabler/components/segmented.html.twig' import segmented_control %}",
+        fromPathUrl : false,
+        renderWidth : '45%',
+        codeTemplates : [
+            "{{ segmented_control([
+    {title: 'Daily', active: true},
+    {title: 'Weekly'},
+    {title: 'Monthly'},
+    {title: 'Yearly', disabled: true},
+]) }}",
+            "{{ segmented_control([
+    {title: '👦', active: true},
+    {title: '👦🏿'},
+    {title: '👦🏽'},
+    {title: '👦🏻'},
+]) }}",
+            "{{ segmented_control([
+    {title: 'List', icon: 'fas fa-list', active: true},
+    {title: 'Calendar', icon: 'calendar'},
+    {title: 'Files', icon: 'copy'},
+]) }}",
+            "{{ segmented_control([
+    {title: 'List', icon: 'fas fa-list', active: true},
+    {title: 'Calendar', icon: 'calendar'},
+    {title: 'Files', icon: 'copy'},
+    {title: 'Ghost', icon: 'ghost', disabled: true},
+], {iconOnly: true}) }}",
+            "{{ segmented_control([
+    {title: 'List', icon: 'fas fa-list', active: true},
+    {title: 'Calendar', icon: 'calendar'},
+    {title: 'Files', icon: 'copy', disabled: true},
+], {vertical: true}) }}",
+            "{{ segmented_control([
+    {title: 'Overview', active: true},
+    {title: 'Analytics'},
+    {title: 'Reports'},
+], {fullWidth: true}) }}",
+        ]
+    } %}
+        {% block box_title %}{{ tabler_icon('about') }} The "segmented_control" macro{% endblock %}
+    {% endembed %}
+
+    {% embed 'components/component_card_demo.html.twig' with {
+        importTpl : "{% from '@Tabler/components/segmented.html.twig' import segmented_control %}",
+        fromPathUrl : false,
+        renderWidth : '45%',
+        codeTemplates : [
+            "{{ segmented_control([
+    {title: 'List', icon: 'fas fa-list', active: true},
+    {title: 'Calendar', icon: 'calendar'},
+], {size: 'sm'}) }}",
+            "{{ segmented_control([
+    {title: 'List', icon: 'fas fa-list', active: true},
+    {title: 'Calendar', icon: 'calendar'},
+]) }}",
+            "{{ segmented_control([
+    {title: 'List', icon: 'fas fa-list', active: true},
+    {title: 'Calendar', icon: 'calendar'},
+], {size: 'lg'}) }}",
+        ]
+    } %}
+        {% block box_title %}{{ tabler_icon('about') }} Sizes{% endblock %}
+    {% endembed %}
+
+    {% embed 'components/component_card_demo.html.twig' with {
+        importTpl : "{% from '@Tabler/components/segmented.html.twig' import segmented_control %}",
+        fromPathUrl : false,
+        renderWidth : '45%',
+        codeTemplates : [
+            "{{ segmented_control([
+    {title: 'List', target: '#demo-list', active: true},
+    {title: 'Calendar', target: '#demo-calendar'},
+]) }}
+<div class=\"tab-content mt-3\">
+    <div class=\"tab-pane active show\" id=\"demo-list\">Content of the list</div>
+    <div class=\"tab-pane\" id=\"demo-calendar\">Content of the calendar</div>
+</div>",
+            "{{ segmented_control([
+    {title: 'Daily', value: 'day', active: true},
+    {title: 'Weekly', value: 'week'},
+    {title: 'Monthly', value: 'month', disabled: true},
+], {name: 'period'}) }}",
+            "{{ segmented_control([
+    {title: 'Segmented control', href: path('segmented'), active: true},
+    {title: 'Badges', href: path('badges')},
+    {title: 'Disabled', disabled: true},
+]) }}",
+        ]
+    } %}
+        {% block box_title %}{{ tabler_icon('about') }} Tab panes, radio inputs and links{% endblock %}
+    {% endembed %}
+
+{% endblock %}

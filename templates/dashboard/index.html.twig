@@ -306,22 +306,22 @@
 
                             <div class="row">
                                 <div class="col-auto d-flex align-items-center pe-2">
-                                    <span class="legend me-2 bg-primary"></span>
+                                    <span class="legend-dot me-2 bg-primary"></span>
                                     <span>Regular</span>
                                     <span class="d-none d-md-inline d-lg-none d-xxl-inline ms-2 text-secondary">915MB</span>
                                 </div>
                                 <div class="col-auto d-flex align-items-center px-2">
-                                    <span class="legend me-2 bg-info"></span>
+                                    <span class="legend-dot me-2 bg-info"></span>
                                     <span>System</span>
                                     <span class="d-none d-md-inline d-lg-none d-xxl-inline ms-2 text-secondary">415MB</span>
                                 </div>
                                 <div class="col-auto d-flex align-items-center px-2">
-                                    <span class="legend me-2 bg-success"></span>
+                                    <span class="legend-dot me-2 bg-success"></span>
                                     <span>Shared</span>
                                     <span class="d-none d-md-inline d-lg-none d-xxl-inline ms-2 text-secondary">201MB</span>
                                 </div>
                                 <div class="col-auto d-flex align-items-center ps-2">
-                                    <span class="legend me-2"></span>
+                                    <span class="legend-dot me-2"></span>
                                     <span>Free</span>
                                     <span class="d-none d-md-inline d-lg-none d-xxl-inline ms-2 text-secondary">612MB</span>
                                 </div>
@@ -915,7 +915,7 @@
 
 {% block javascripts %}
     {{ parent() }}
-    <script src="https://cdn.jsdelivr.net/npm/apexcharts@5.3.6" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@7.0.0" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/jsvectormap/dist/js/jsvectormap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/jsvectormap/dist/maps/world.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/jsvectormap/dist/maps/world-merc.js" defer></script>
@@ -1009,7 +1009,7 @@
                     "2020-07-19",
                     "2020-07-20",
                 ],
-                colors: ["color-mix(in srgb, transparent, var(--tblr-primary) 100%)", "color-mix(in srgb, transparent, var(--tblr-gray-400) 100%)"],
+                colors: ["var(--tblr-primary)", "var(--tblr-gray-400)"],
                 legend: {
                     show: false,
                 },
@@ -1056,7 +1056,7 @@
                 grid: {
                     strokeDashArray: 4,
                 },
-                colors: ["color-mix(in srgb, transparent, var(--tblr-primary) 100%)"],
+                colors: ["var(--tblr-primary)"],
                 legend: {
                     show: false,
                 },
@@ -1082,7 +1082,8 @@
                     enabled: false,
                 },
                 fill: {
-                    colors: ["color-mix(in srgb, transparent, var(--tblr-primary) 16%)", "color-mix(in srgb, transparent, var(--tblr-primary) 16%)"],
+                    colors: ["var(--tblr-primary)"],
+                    opacity: 0.16,
                     type: "solid",
                 },
                 stroke: {
@@ -1151,7 +1152,7 @@
                     "2020-07-19",
                     "2020-07-20",
                 ],
-                colors: ["color-mix(in srgb, transparent, var(--tblr-primary) 100%)"],
+                colors: ["var(--tblr-primary)"],
                 legend: {
                     show: false,
                 },
@@ -1241,7 +1242,7 @@
                     "2020-07-19",
                     "2020-07-20",
                 ],
-                colors: ["color-mix(in srgb, transparent, var(--tblr-primary) 100%)", "color-mix(in srgb, transparent, var(--tblr-gray-600) 100%)"],
+                colors: ["var(--tblr-primary)", "var(--tblr-gray-600)"],
                 legend: {
                     show: false,
                 },
@@ -1332,7 +1333,7 @@
                     "2020-07-19",
                     "2020-07-20",
                 ],
-                colors: ["color-mix(in srgb, transparent, var(--tblr-primary) 100%)"],
+                colors: ["var(--tblr-primary)"],
                 legend: {
                     show: false,
                 },
@@ -1452,9 +1453,9 @@
                     "2020-07-27",
                 ],
                 colors: [
-                    "color-mix(in srgb, transparent, var(--tblr-primary) 100%)",
-                    "color-mix(in srgb, transparent, var(--tblr-primary) 80%)",
-                    "color-mix(in srgb, transparent, var(--tblr-green) 80%)",
+                    "var(--tblr-primary)",
+                    "var(--tblr-azure)",
+                    "var(--tblr-green)",
                 ],
                 legend: {
                     show: false,
@@ -1743,7 +1744,8 @@
                     enabled: false,
                 },
                 fill: {
-                    colors: ["color-mix(in srgb, transparent, var(--tblr-primary) 16%)", "color-mix(in srgb, transparent, var(--tblr-primary) 16%)"],
+                    colors: ["var(--tblr-primary)"],
+                    opacity: 0.16,
                     type: "solid",
                 },
                 stroke: {
@@ -1812,7 +1814,7 @@
                     "2020-07-19",
                     "2020-07-20",
                 ],
-                colors: ["color-mix(in srgb, transparent, var(--tblr-primary) 100%)"],
+                colors: ["var(--tblr-primary)"],
                 legend: {
                     show: false,
                 },
